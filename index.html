@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Paddu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.cdnfonts.com/css/forte" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Forte', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 35px 25px;
+  border-radius: 24px;
+  max-width: 420px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 2;
+  font-family: 'Forte', sans-serif;
+}
+
+.wiggle {
+  display: inline-block;
+  animation: wiggle 0.8s infinite;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+
+h1 { font-size: 2.2em; margin-bottom: 10px; }
+p { font-size: 1.1em; line-height: 1.6; margin-bottom: 20px; }
+
+.pickup {
+  font-size: 1.15em;
+  font-style: italic;
+  margin: 20px 0;
+}
+
+h2 { margin-top: 20px; font-size: 1.6em; }
+
+.buttons {
+  display: flex;
+  gap: 512px; /* ~8 inches */
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: relative;
+  font-family: 'Forte', sans-serif;
+}
+
+.yes { background: #ff3b6b; color: white; }
+.yes:hover { transform: scale(1.05); background: #ff1f57; }
+
+.no { background: white; color: #ff3b6b; }
+
+/* Floating elements */
+.float, .trail, .sparkle, .emoji, .snowflake, .party, .line {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.line {
+  font-size: 1.1em;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* Big Heart */
+.heart-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px; /* reduced 20% */
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: heartbeat 1s infinite;
+  z-index: 10;
+}
+
+@keyframes heartbeat {
+  0%,100%{ transform: translate(-50%,-50%) scale(1);}
+  25%{ transform: translate(-50%,-50%) scale(1.1);}
+  50%{ transform: translate(-50%,-50%) scale(1.2);}
+  75%{ transform: translate(-50%,-50%) scale(1.1);}
+}
+
+.big-heart {
+  color: red;
+  font-size: 300px;
+  position: absolute;
+  text-shadow: 0 0 2px black;
+  -webkit-text-stroke: 1px black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart-text {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font-size: 1.2em;
+  color: white;
+  font-weight: bold;
+}
+
+.heart-letter {
+  display: inline-block;
+  animation: wiggle 0.8s infinite, sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+  0%,100%{text-shadow:0 0 0 white;}
+  50%{text-shadow:0 0 8px yellow,0 0 4px pink;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgm" loop>
+<source src="https://cdn.pixabay.com/audio/2022/10/18/audio_7b1d8f70f2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" onclick="playMusic()">
+  <h1 id="title">Hey Paddu ❤️</h1>
+  <p>There’s something about you that makes my heart feel calm and excited at the same time.</p>
+
+  <div class="pickup" id="pickup">
+  “Paddu, your smile is my favorite place to get lost.
+  Your dimples steal my breath, your lips hold my peace,
+  and your hair feels like home.”
+  </div>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const teasingLines = [
+  "Can't touch this 😜",
+  "Don't make me sad 😢",
+  "Try again 😉",
+  "Be Quick ⚡",
+  "That's too late ⏰",
+  "Keep trying 😎",
+  "Make a right choice 💡",
+  "You don't have any option 😏"
+];
+
+// Wiggle letters
+function wiggleText(el){
+  const text=el.innerText;
+  el.innerHTML='';
+  for(let c of text){
+    const span=document.createElement('span');
+    span.className='wiggle';
+    span.innerText=c;
+    el.appendChild(span);
+  }
+}
+wiggleText(document.getElementById('title'));
+wiggleText(document.getElementById('pickup'));
+
+// Play music
+function playMusic(){document.getElementById("bgm").play().catch(()=>{});}
+
+// Mouse trail
+document.addEventListener("mousemove",(e)=>{
+  const trail=document.createElement("div");
+  trail.className="trail";
+  trail.innerText="💓";
+  trail.style.left=e.pageX+"px";
+  trail.style.top=e.pageY+"px";
+  trail.style.fontSize="14px";
+  trail.style.animationDuration="2s";
+  document.body.appendChild(trail);
+  setTimeout(()=>trail.remove(),2000);
+});
+
+// No button escape behavior
+const noBtn=document.querySelector(".no");
+const yesBtn=document.querySelector(".yes");
+let lineIndex=0;
+let currentLine=null;
+
+function getRandomPositionNearYes(){
+  const rect=yesBtn.getBoundingClientRect();
+  const distance=512; // 8 inches
+  let x=Math.min(window.innerWidth-200, Math.max(0, rect.left+Math.random()*distance*2 - distance));
+  let y=Math.min(window.innerHeight-50, Math.max(0, rect.top+Math.random()*distance*2 - distance));
+  return {x,y};
+}
+
+// Function to show next teasing line
+function showNextLine(){
+  if(currentLine) currentLine.remove();
+  const lineDiv=document.createElement("div");
+  lineDiv.className="line wiggle";
+  lineDiv.innerText=teasingLines[lineIndex];
+  const pos=getRandomPositionNearYes();
+  lineDiv.style.left=pos.x+"px";
+  lineDiv.style.top=pos.y+"px";
+  document.body.appendChild(lineDiv);
+  currentLine=lineDiv;
+  lineIndex=(lineIndex+1)%teasingLines.length;
+
+  // When cursor goes near the line, show next line
+  lineDiv.addEventListener("mouseenter", ()=>showNextLine());
+}
+
+// Initialize first line on No hover
+noBtn.addEventListener("mouseover", ()=>{
+  noBtn.style.display="none"; // hide No button
+  showNextLine();
+});
+noBtn.addEventListener("click", ()=>{
+  noBtn.style.display="none";
+  showNextLine();
+});
+
+// Yes clicked celebration
+function yesClicked(){
+  document.body.innerHTML=`
+  <div class="heart-container">
+    <div class="big-heart">
+      <div class="heart-text" id="heartText">Love you 😘</div>
+    </div>
+    <div class="heart-message">You just made my heart the happiest place on earth, Paddu 💕</div>
+  </div>`;
+
+  const heartText=document.getElementById("heartText");
+  const text=heartText.innerText;
+  heartText.innerHTML='';
+  for(let c of text){
+    const span=document.createElement('span');
+    span.className="heart-letter";
+    span.innerText=c;
+    heartText.appendChild(span);
+  }
+
+  // Floating emojis
+  setInterval(()=>{
+    const emoji=document.createElement("div");
+    emoji.className="emoji";
+    const symbols=["💖","💓","🌸","✨","🥰"];
+    emoji.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+    emoji.style.left=Math.random()*window.innerWidth+"px";
+    emoji.style.top=Math.random()*window.innerHeight+"px";
+    emoji.style.fontSize=(12+Math.random()*18)+"px";
+    emoji.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(emoji);
+    setTimeout(()=>emoji.remove(),5000);
+  },300);
+
+  // Snowflakes
+  setInterval(()=>{
+    const snow=document.createElement("div");
+    snow.className="snowflake";
+    const flakes=["❄️","❅","❆"];
+    snow.innerText=flakes[Math.floor(Math.random()*flakes.length)];
+    snow.style.left=Math.random()*window.innerWidth+"px";
+    snow.style.fontSize=(12+Math.random()*16)+"px";
+    snow.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),6000);
+  },400);
+
+  // Party pops
+  setInterval(()=>{
+    const pop=document.createElement("div");
+    pop.className="party";
+    const pops=["🎉","🎊","🥳"];
+    pop.innerText=pops[Math.floor(Math.random()*pops.length)];
+    pop.style.left=Math.random()*window.innerWidth+"px";
+    pop.style.top=Math.random()*window.innerHeight+"px";
+    pop.style.fontSize=(16+Math.random()*20)+"px";
+    pop.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(pop);
+    setTimeout(()=>pop.remove(),4000);
+  },300);
+}
+</script>
+</body>
+</html>
